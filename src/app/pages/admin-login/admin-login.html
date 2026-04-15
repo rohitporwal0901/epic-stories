@@ -1,0 +1,31 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="card-header">
+      <h1 class="font-script text-5xl text-gold">Mangalam</h1>
+      <p class="text-[0.6rem] tracking-[0.4em] opacity-50 mt-2">ADMINISTRATION ACCESS</p>
+    </div>
+
+    <form (ngSubmit)="login()" #f="ngForm" class="login-form">
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email" name="email" [(ngModel)]="credentials.email" required placeholder="admin@mangalam.com">
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <input type="password" name="password" [(ngModel)]="credentials.password" required placeholder="••••••••">
+      </div>
+
+      @if (error) {
+        <p class="error-msg">{{ error }}</p>
+      }
+
+      <button type="submit" [disabled]="f.invalid || loading" class="login-btn">
+        {{ loading ? 'VERIFYING...' : 'LOGIN TO DASHBOARD' }}
+      </button>
+    </form>
+    
+    <div class="card-footer">
+      <a routerLink="/" class="back-link">← Back to Site</a>
+    </div>
+  </div>
+</div>

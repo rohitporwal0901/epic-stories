@@ -1,0 +1,48 @@
+.film-detail-container {
+  min-height: 100vh;
+}
+
+.video-player-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  background: #000;
+  box-shadow: 0 10px 60px rgba(0,0,0,0.5);
+  overflow: hidden;
+
+  iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+}
+
+.film-info {
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+    
+    .date {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: 0.05em; line-height: 1.1; }
+  
+  .description {
+    max-width: 800px;
+    color: rgba(255,255,255,0.7);
+  }
+}
+
+@media (max-width: 768px) {
+  .meta-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .film-info h1 { font-size: 2.8rem; }
+  .film-info h2 { font-size: 1.5rem; }
+}

@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1470&auto=format&fit=crop');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content container">
+    <p class="fade-in visible">Curating Your Experience</p>
+    <h1 class="font-serif fade-up visible"><em>Common</em> Questions</h1>
+  </div>
+</section>
+
+<main class="faq-container py-24 bg-cream">
+  <div class="container max-w-4xl">
+    <div class="section-header text-center mb-16">
+      <p class="section-label">Find Answers</p>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="faq-list">
+      @for (faq of faqs$ | async; track faq.id; let i = $index) {
+        <div class="faq-item" [class.active]="activeIndex === i">
+          <div class="faq-question" (click)="toggle(i)">
+            <span class="q-text font-serif">{{ faq.question }}</span>
+            <span class="q-icon"></span>
+          </div>
+          <div class="faq-answer" [style.height]="activeIndex === i ? 'auto' : '0'">
+            <div class="answer-inner">
+              {{ faq.answer }}
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Still have questions? -->
+    <div class="more-help text-center mt-24 pt-12 border-t border-beige">
+      <h3 class="font-serif text-3xl mb-6">Still have questions?</h3>
+      <p class="text-mid mb-8">We're here to help you plan your perfect wedding visual experience.</p>
+      <a routerLink="/contact" class="btn-primary">Contact Us Now</a>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

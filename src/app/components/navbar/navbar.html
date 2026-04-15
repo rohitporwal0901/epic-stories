@@ -1,0 +1,32 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a class="nav-logo" routerLink="/" (click)="closeMenu()">
+      <span class="logo-text font-script">Mangalam</span>
+      <span class="logo-sub font-sans">MEMORIES</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links" [class.open]="menuOpen">
+      @for (link of navLinks; track link.label) {
+        <li>
+          <a [routerLink]="link.route" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: link.route === '/'}"
+             (click)="closeMenu()">
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Hamburger -->
+    <button class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+@if (menuOpen) {
+  <div class="nav-overlay" (click)="closeMenu()"></div>
+}

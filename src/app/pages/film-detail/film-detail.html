@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+
+@if (loading) {
+  <div class="loader-overlay"><div class="font-script text-4xl text-gold">Opening Cinema...</div></div>
+} @else if (film) {
+  <main class="film-detail-container bg-dark pt-32 pb-24">
+    <div class="container">
+      <!-- Video Section -->
+      <div class="video-player-wrap">
+        @if (videoUrl) {
+          <iframe [src]="videoUrl" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        }
+      </div>
+
+      <!-- Content -->
+      <div class="film-info text-white mt-16 max-w-4xl mx-auto">
+        <div class="meta-row">
+          <p class="section-label text-gold">{{ film.location }}</p>
+          <span class="date">{{ film.createdAt?.toDate() | date:'MMM yyyy' }}</span>
+        </div>
+        <h1 class="font-serif text-5xl my-6">{{ film.coupleNames }}</h1>
+        <h2 class="font-serif text-2xl text-gold mb-8">{{ film.title }}</h2>
+        
+        <div class="description text-lg font-light leading-relaxed text-slate-300 whitespace-pre-line">
+          {{ film.description || 'Experience the magic of ' + film.coupleNames + '\'s wedding journey captured in its most authentic and cinematic form.' }}
+        </div>
+
+        <!-- Action -->
+        <div class="mt-16 flex gap-6">
+          <a routerLink="/films" class="btn-white">Back to Films</a>
+          <a routerLink="/contact" class="btn-outline text-white border-white">Book Your Film</a>
+        </div>
+      </div>
+    </div>
+  </main>
+} @else {
+  <div class="py-48 text-center bg-dark text-white">
+    <h1 class="font-serif text-3xl">Film Not Found</h1>
+    <a routerLink="/films" class="btn-white mt-8">Back to All Films</a>
+  </div>
+}
+
+<app-footer></app-footer>

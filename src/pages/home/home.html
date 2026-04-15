@@ -1,0 +1,99 @@
+<app-navbar></app-navbar>
+
+<app-hero></app-hero>
+
+<main class="home-main">
+  <!-- Philosophy Section -->
+  <section class="philosophy">
+    <div class="container text-center">
+      <div class="ornament">
+        <img src="https://firebasestorage.googleapis.com/v0/b/mangalam-memories.appspot.com/o/assets%2Fornament-gold.png?alt=media" alt="" class="ornament-img">
+      </div>
+      <h2 class="font-serif">We Don't Just Capture Weddings —<br><em>We Live Them With You!</em></h2>
+      <p class="mt-4 max-w-2xl mx-auto">
+        Our films and photographs are not just records of events, they are a window into the soul of your celebration.
+        We capture the laughter, the tears, and the quiet moments in between that make your story unique.
+      </p>
+      <div class="ornament mt-8">
+        <img src="https://firebasestorage.googleapis.com/v0/b/mangalam-memories.appspot.com/o/assets%2Fornament-gold.png?alt=media" alt="" class="ornament-img reverse">
+      </div>
+    </div>
+  </section>
+
+  <!-- Blogs Glimpse Section -->
+  <section class="glimpse bg-cream-dark">
+    <div class="container">
+      <div class="section-header text-center mb-12">
+        <p class="section-label">Our Journal</p>
+        <h2 class="font-serif text-4xl mt-2">A Glimpse Into Our Favourites</h2>
+      </div>
+
+      <div class="blog-grid">
+        @for (blog of featuredBlogs$ | async; track blog.id) {
+          <div class="blog-card">
+            <div class="blog-img">
+              <img [src]="blog.coverImage" [alt]="blog.title">
+            </div>
+            <div class="blog-info">
+              <h3 class="font-serif">{{ blog.coupleNames }}</h3>
+              <p class="location">{{ blog.location }}</p>
+              <p class="description">{{ blog.description | slice:0:100 }}...</p>
+              <a [routerLink]="['/blogs', blog.id]" class="see-more">SEE MORE</a>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="text-center mt-12">
+        <a routerLink="/blogs" class="btn-outline">View All Stories</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Films Strip Section -->
+  <section class="cinematic-films py-24 bg-dark">
+    <div class="container">
+      <div class="section-header text-center mb-16 text-white">
+        <p class="section-label text-gold">Cinema</p>
+        <h2 class="font-serif text-5xl mt-2">Captivating Films</h2>
+      </div>
+
+      <div class="film-row">
+        @for (film of featuredFilms$ | async; track film.id) {
+          <div class="film-card">
+            <div class="film-thumb">
+              <img [src]="film.thumbnailUrl || 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1470&auto=format&fit=crop'" [alt]="film.title">
+              <div class="film-overlay">
+                <div class="play-icon">▶</div>
+              </div>
+            </div>
+            <div class="film-meta">
+              <h3 class="font-serif">{{ film.coupleNames }}</h3>
+              <p>{{ film.location }}</p>
+              <a [routerLink]="['/films', film.id]" class="text-gold see-more mt-2 inline-block">WATCH FILM</a>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="text-center mt-16">
+        <a routerLink="/films" class="btn-white">Explore All Films</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured In -->
+  <section class="featured-in py-16 bg-cream">
+    <div class="container">
+      <p class="section-label text-center mb-12">As Featured In</p>
+      <div class="logo-grid">
+        <img src="https://images.squarespace-cdn.com/content/v1/589ca393f5e23112a67e0e7a/1559132174358-0Q2A5A4V5V8V5V8V5V8V/Hindustan-Times-Logo.png" alt="Hindustan Times">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Vogue_logo.svg/2560px-Vogue_logo.svg.png" alt="Vogue">
+        <img src="https://upload.wikimedia.org/wikipedia/id/thumb/7/7b/The_Times_of_India_logo.svg/1200px-The_Times_of_India_logo.svg.png" alt="TOI">
+        <img src="https://indianexpress.com/wp-content/themes/indianexpress/images/indian-express-logo-n.png" alt="Indian Express">
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

@@ -1,0 +1,308 @@
+/* =============================================
+   LOADER — Mangalam Memories Style
+   Fullscreen photo grid + dim overlay
+   + centered brand name with letter-jump animation
+   ============================================= */
+
+.loader-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, visibility 1s ease;
+
+    &.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* ════════════════════════════════
+   PHOTO GRID BG
+   3×3 grid of dimmed wedding photos
+════════════════════════════════ */
+.loader-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+    z-index: 0;
+}
+
+.grid-cell {
+    overflow: hidden;
+    position: relative;
+}
+
+.grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: cell-zoom 6s ease-out forwards;
+}
+
+@keyframes cell-zoom {
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1.0);
+    }
+}
+
+/* Heavy dim so photos are moody */
+.grid-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.78);
+    z-index: 1;
+}
+
+/* ════════════════════════════════
+   BRAND CENTER
+════════════════════════════════ */
+.brand-center {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Circular logo ring */
+.loader-logo-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 124, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    position: relative;
+    box-shadow:
+        0 0 0 5px rgba(201, 168, 124, 0.06),
+        0 0 30px rgba(201, 168, 124, 0.18);
+    animation: ring-breathe 3.5s ease-in-out infinite alternate;
+
+    /* Inner concentric ring */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        border: 0.5px solid rgba(201, 168, 124, 0.22);
+        pointer-events: none;
+    }
+}
+
+@keyframes ring-breathe {
+    from {
+        box-shadow: 0 0 0 5px rgba(201, 168, 124, 0.04), 0 0 25px rgba(201, 168, 124, 0.14);
+    }
+
+    to {
+        box-shadow: 0 0 0 8px rgba(201, 168, 124, 0.08), 0 0 50px rgba(201, 168, 124, 0.28);
+    }
+}
+
+.loader-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* ════════════════════════════════
+   BRAND TEXT with per-letter jump
+════════════════════════════════ */
+.loader-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 4.8rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    margin: 0 0 0.9rem;
+    /* Brand itself always visible once brand-center is visible */
+    opacity: 1;
+    transform: none;
+}
+
+/* Each word wraps letters inline */
+.word-wrap {
+    display: inline-flex;
+    align-items: baseline;
+}
+
+/* ════════════════════════════════
+   JUMP LETTER ANIMATION
+   Letters start hidden (fallen from above),
+   then jump in one by one with a bouncy settle
+════════════════════════════════ */
+.jump-letter {
+    display: inline-block;
+    /* Hidden by default — waiting to jump in */
+    opacity: 0;
+    transform: translateY(-60px) scaleY(1.3);
+    /* Smooth spring-like easing */
+    transition: none;
+
+    &.animate {
+        /* Trigger the jump-in keyframe animation */
+        animation: letter-jump 0.6s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+    }
+}
+
+@keyframes letter-jump {
+    /* Start: letter is high above, slightly stretched */
+    0% {
+        opacity: 0;
+        transform: translateY(-70px) scaleY(1.4);
+    }
+
+    /* Coming down fast */
+    55% {
+        opacity: 1;
+        transform: translateY(8px) scaleY(0.9);
+    }
+
+    /* Slight overshoot / squish on impact */
+    70% {
+        transform: translateY(-4px) scaleY(1.05);
+    }
+
+    /* Small bounce back up */
+    85% {
+        transform: translateY(2px) scaleY(0.98);
+    }
+
+    /* Settle perfectly */
+    100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+/* Colour variants */
+.lb-white {
+    color: #ffffff;
+}
+
+.lb-gold {
+    color: #c9a87c;
+}
+
+/* Thin gold divider */
+.loader-divider {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a87c, transparent);
+    margin: 0 auto 0.9rem;
+    transition: width 0.8s ease 0.4s;
+
+    &.visible {
+        width: 120px;
+    }
+}
+
+/* Tagline */
+.loader-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.5rem, 1.3vw, 0.65rem);
+    font-weight: 400;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: rgba(201, 168, 124, 0.7);
+    margin: 0;
+
+    opacity: 0;
+    transition: opacity 0.6s ease 0.6s;
+
+    &.visible {
+        opacity: 1;
+    }
+}
+
+/* ════════════════════════════════
+   SLIM PROGRESS BAR — bottom
+════════════════════════════════ */
+.loader-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    z-index: 20;
+}
+
+.loader-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7a5510, #c9a87c, #e8c660, #c9a87c);
+    background-size: 300% 100%;
+    animation: bar-shimmer 2s linear infinite;
+    transition: width 0.22s ease;
+}
+
+@keyframes bar-shimmer {
+    0% {
+        background-position: 0% 0;
+    }
+
+    100% {
+        background-position: 300% 0;
+    }
+}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 768px) {
+    .loader-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+    }
+
+    /* Hide extra cells on mobile */
+    .grid-cell:nth-child(n+5) {
+        display: none;
+    }
+
+    .loader-logo-ring {
+        width: 76px;
+        height: 76px;
+    }
+
+    .loader-logo {
+        width: 54px;
+        height: 54px;
+    }
+}
+
+@media (max-width: 480px) {
+    .loader-divider.visible {
+        width: 80px;
+    }
+}

@@ -1,0 +1,53 @@
+<app-navbar></app-navbar>
+
+@if (loading) {
+  <div class="loader-overlay"><div class="font-script text-4xl text-gold">Loading Story...</div></div>
+} @else if (blog) {
+  <!-- Detail Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg" [style.backgroundImage]="'url(' + blog.coverImage + ')'"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content container">
+      <p class="fade-in visible">{{ blog.location }}</p>
+      <h1 class="font-serif fade-up visible"><em>{{ blog.coupleNames }}</em></h1>
+      <p class="mt-4">{{ blog.date || (blog.createdAt?.toDate() | date:'MMMM yyyy') }}</p>
+    </div>
+  </section>
+
+  <main class="blog-detail-content bg-cream py-24">
+    <div class="container">
+      <!-- Story Content -->
+      <div class="story-wrapper max-w-4xl mx-auto text-center mb-24">
+        <p class="section-label mb-6">The Love Story</p>
+        <h2 class="font-serif text-5xl mb-12">{{ blog.title }}</h2>
+        <div class="story-text whitespace-pre-line font-light text-lg leading-relaxed text-mid">
+          {{ blog.description }}
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="gallery-container">
+        <p class="section-label text-center mb-12">Visual Memories</p>
+        <div class="masonry-grid">
+          @for (photo of blog.photos; track photo) {
+            <div class="gallery-item">
+              <img [src]="photo" alt="Wedding visual" loading="lazy">
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="text-center mt-24">
+        <a routerLink="/blogs" class="btn-outline">Back to All Stories</a>
+      </div>
+    </div>
+  </main>
+} @else {
+  <div class="py-48 text-center bg-cream">
+    <h2 class="font-serif text-3xl">Story Not Found</h2>
+    <a routerLink="/blogs" class="btn-primary mt-8">Explore Other Stories</a>
+  </div>
+}
+
+<app-footer></app-footer>

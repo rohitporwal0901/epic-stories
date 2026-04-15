@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1470&auto=format&fit=crop');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content container">
+    <p class="fade-in visible">Cinematic Love Stories</p>
+    <h1 class="font-serif fade-up visible">Our <em>Films</em></h1>
+  </div>
+</section>
+
+<main class="films-container py-24 bg-dark">
+  <div class="container">
+    <div class="section-header text-center mb-16 text-white">
+      <p class="section-label text-gold">The Cinema Experience</p>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="films-grid">
+      @for (film of films$ | async; track film.id) {
+        <div class="film-item" [routerLink]="['/films', film.id]">
+          <div class="film-card-wrap">
+            <div class="film-preview">
+              <img [src]="getThumb(film.youtubeUrl)" [alt]="film.title">
+              <div class="film-play-overlay">
+                <div class="play-btn">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="film-content">
+              <h2 class="font-serif">{{ film.coupleNames }}</h2>
+              <p class="location">{{ film.location }}</p>
+              <div class="film-btn">WATCH FILM</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

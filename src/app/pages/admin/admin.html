@@ -1,0 +1,227 @@
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="brand-box">
+      <span class="font-script text-3xl text-gold">Mangalam</span>
+      <span class="text-[0.6rem] tracking-[0.3em] opacity-60">ADMIN PANEL</span>
+    </div>
+
+    <nav class="admin-nav">
+      <button [class.active]="activeTab === 'inquiries'" (click)="setTab('inquiries')">Inquiries</button>
+      <button [class.active]="activeTab === 'hero'" (click)="setTab('hero')">Hero Video</button>
+      <button [class.active]="activeTab === 'blogs'" (click)="setTab('blogs')">Blogs</button>
+      <button [class.active]="activeTab === 'films'" (click)="setTab('films')">Films</button>
+      <button [class.active]="activeTab === 'faqs'" (click)="setTab('faqs')">FAQs</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()" class="logout-btn">Log'out</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    
+    <!-- ── INQUIRIES ── -->
+    @if (activeTab === 'inquiries') {
+      <div class="admin-section">
+        <h2 class="section-title">Client Inquiries</h2>
+        <div class="inquiry-list">
+          @for (lead of inquiries$ | async; track lead.id) {
+            <div class="inquiry-card" [class.new]="lead.status === 'new'">
+              <div class="inquiry-header">
+                <h3>{{ lead.firstName }} {{ lead.lastName }}</h3>
+                <span class="badge">{{ lead.status }}</span>
+              </div>
+              <div class="inquiry-details">
+                <p><strong>Email:</strong> {{ lead.email }}</p>
+                <p><strong>Phone:</strong> {{ lead.phone }}</p>
+                <p><strong>Date:</strong> {{ lead.weddingDate || 'N/A' }}</p>
+                <p><strong>Services:</strong> {{ lead.services }}</p>
+              </div>
+              <div class="story-box">
+                <strong>Story:</strong>
+                <p>{{ lead.story }}</p>
+              </div>
+              <p class="time text-xs opacity-50 mt-4">{{ lead.createdAt?.toDate() | date:'medium' }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- ── HERO VIDEO ── -->
+    @if (activeTab === 'hero') {
+      <div class="admin-section">
+        <h2 class="section-title">Manage Hero Background</h2>
+        <form [formGroup]="heroForm" (ngSubmit)="saveHero()" class="admin-form">
+          <div class="fg">
+            <label>YouTube URL</label>
+            <input type="text" formControlName="youtubeUrl" placeholder="https://youtube.com/watch?v=...">
+          </div>
+          <div class="fg-check">
+            <input type="checkbox" formControlName="active" id="heroActive">
+            <label for="heroActive">Active</label>
+          </div>
+          <button type="submit" class="save-btn" [disabled]="isSaving">Update Hero Video</button>
+        </form>
+      </div>
+    }
+
+    <!-- ── BLOGS ── -->
+    @if (activeTab === 'blogs') {
+      <div class="admin-section">
+        <h2 class="section-title">Manage Blogs</h2>
+        
+        <form [formGroup]="blogForm" (ngSubmit)="saveBlog()" class="admin-form mb-12">
+          <h3>{{ editingId ? 'Edit Story' : 'Add New Story' }}</h3>
+          <div class="form-grid">
+            <div class="fg">
+              <label>Couple Names</label>
+              <input type="text" formControlName="coupleNames" placeholder="Aman & Neha">
+            </div>
+            <div class="fg">
+              <label>Story Title / Main Text</label>
+              <input type="text" formControlName="title">
+            </div>
+            <div class="fg">
+              <label>Location</label>
+              <input type="text" formControlName="location">
+            </div>
+            <div class="fg">
+              <label>Display Date</label>
+              <input type="text" formControlName="date" placeholder="May 2025">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Cover Image URL (or upload below)</label>
+            <input type="text" formControlName="coverImage">
+          </div>
+          <div class="fg">
+            <label>Story Description</label>
+            <textarea formControlName="description" rows="5"></textarea>
+          </div>
+          
+          <div class="fg">
+            <label>Upload Gallery Photos</label>
+            <input type="file" (change)="onPhotoUpload($event)" multiple accept="image/*">
+            <div class="photo-preview mt-4">
+              @for (url of uploadedPhotos; track url) {
+                <img [src]="url" class="p-img">
+              }
+            </div>
+          </div>
+
+          <div class="form-footer flex gap-4">
+            <button type="submit" class="save-btn" [disabled]="isSaving">
+              {{ editingId ? 'Update Blog' : 'Publish Blog' }}
+            </button>
+            @if (editingId) {
+              <button type="button" (click)="resetForms()" class="cancel-btn">Cancel</button>
+            }
+          </div>
+        </form>
+
+        <!-- List -->
+        <div class="data-table">
+          @for (blog of blogs$ | async; track blog.id) {
+            <div class="data-row">
+              <img [src]="blog.coverImage" class="row-thumb">
+              <div class="row-info">
+                <h4>{{ blog.coupleNames }}</h4>
+                <p>{{ blog.location }}</p>
+              </div>
+              <div class="row-actions">
+                <button (click)="editBlog(blog)">Edit</button>
+                <button (click)="deleteBlog(blog.id!)" class="del">Delete</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- ── FILMS ── -->
+    @if (activeTab === 'films') {
+      <div class="admin-section">
+        <h2 class="section-title">Manage Films</h2>
+        
+        <form [formGroup]="filmForm" (ngSubmit)="saveFilm()" class="admin-form mb-12">
+          <h3>{{ editingId ? 'Edit Film' : 'Add New Film' }}</h3>
+          <div class="form-grid">
+            <div class="fg">
+              <label>Couple Names</label>
+              <input type="text" formControlName="coupleNames">
+            </div>
+            <div class="fg">
+              <label>Film Title (e.g. Cinematic Highlights)</label>
+              <input type="text" formControlName="title">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Location</label>
+            <input type="text" formControlName="location">
+          </div>
+          <div class="fg">
+            <label>YouTube URL</label>
+            <input type="text" formControlName="youtubeUrl">
+          </div>
+          <div class="fg">
+            <label>Description (Optional)</label>
+            <textarea formControlName="description" rows="3"></textarea>
+          </div>
+          <button type="submit" class="save-btn" [disabled]="isSaving">Save Film</button>
+        </form>
+
+        <div class="data-table">
+          @for (film of films$ | async; track film.id) {
+            <div class="data-row">
+              <div class="row-info">
+                <h4>{{ film.coupleNames }}</h4>
+                <p>{{ film.title }}</p>
+              </div>
+              <div class="row-actions">
+                <button (click)="editFilm(film)">Edit</button>
+                <button (click)="deleteFilm(film.id!)" class="del">Delete</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- ── FAQS ── -->
+    @if (activeTab === 'faqs') {
+      <div class="admin-section">
+        <h2 class="section-title">Questions & Answers</h2>
+        <form [formGroup]="faqForm" (ngSubmit)="saveFaq()" class="admin-form mb-12">
+          <div class="fg">
+            <label>Question</label>
+            <input type="text" formControlName="question">
+          </div>
+          <div class="fg">
+            <label>Answer</label>
+            <textarea formControlName="answer" rows="3"></textarea>
+          </div>
+          <button type="submit" class="save-btn" [disabled]="isSaving">Save FAQ</button>
+        </form>
+
+        <div class="data-table">
+          @for (faq of faqs$ | async; track faq.id) {
+            <div class="data-row">
+              <div class="row-info">
+                <h4>{{ faq.question }}</h4>
+                <p>{{ faq.answer | slice:0:80 }}...</p>
+              </div>
+              <div class="row-actions">
+                <button (click)="editFaq(faq)">Edit</button>
+                <button (click)="deleteFaq(faq.id!)" class="del">Delete</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+  </main>
+</div>

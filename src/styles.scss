@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --gold: #c9a87c;
+  --gold-light: #e0c99a;
+  --gold-dark: #a07848;
+  --cream: #f5efe6;
+  --cream-dark: #ede4d6;
+  --beige: #d4b896;
+  --dark: #1a1610;
+  --dark-2: #221e18;
+  --dark-3: #2e2820;
+  --text-dark: #2c2620;
+  --text-mid: #5c5048;
+  --text-light: #fff;
+  --text-muted: rgba(255,255,255,0.65);
+  --shadow: 0 8px 40px rgba(0,0,0,0.18);
+  --shadow-gold: 0 4px 30px rgba(201,168,124,0.25);
+  --radius: 2px;
+  --nav-height: 72px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; background: none; font-family: inherit; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ── Typography ── */
+.font-serif { font-family: 'Cormorant Garamond', serif; }
+.font-script { font-family: 'Great Vibes', cursive; }
+.font-sans { font-family: 'Montserrat', sans-serif; }
+.text-gold { color: var(--gold); }
+.text-cream { color: var(--cream); }
+.text-dark { color: var(--text-dark); }
+
+/* ── Section Label ── */
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+/* ── Gold Divider ── */
+.divider-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0.75rem auto;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--gold-dark);
+  color: #fff;
+  border: 1.5px solid var(--gold-dark);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: transparent;
+    color: var(--gold-dark);
+    box-shadow: var(--shadow-gold);
+  }
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--gold-dark);
+  border: 1.5px solid var(--gold-dark);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--gold-dark);
+    color: #fff;
+  }
+}
+
+.btn-white {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: #fff;
+  color: var(--text-dark);
+  border: 1.5px solid #fff;
+  transition: all 0.3s ease;
+
+  &:hover { background: transparent; color: #fff; }
+}
+
+/* ── Container ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Fade-in animations ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  &.visible { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  &.visible { opacity: 1; }
+}
+
+/* ── Page Hero Banner ── */
+.page-hero {
+  position: relative;
+  height: 55vh;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: 3rem;
+
+  .page-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    transition: transform 6s ease;
+    &.loaded { transform: scale(1); }
+  }
+
+  .page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+  }
+}
+
+/* ── Loader overlay ── */
+.loader-overlay {
+  position: fixed; inset: 0;
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  &.hide { opacity: 0; visibility: hidden; }
+}
+
+/* ── Footer CTA strip ── */
+.cta-strip {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+
+  .cta-bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.45);
+  }
+
+  .cta-content {
+    position: relative; z-index: 2;
+    color: #fff;
+    padding: 3rem 1.5rem;
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+/* page transition */
+router-outlet + * {
+  animation: pgFade 0.45s ease forwards;
+}
+@keyframes pgFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

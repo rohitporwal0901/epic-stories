@@ -1,0 +1,43 @@
+<section class="hero" id="home">
+  <!-- Video Background -->
+  <div class="hero-video-wrap">
+    @if (videoUrl) {
+      <iframe
+        [src]="videoUrl"
+        class="hero-iframe"
+        [class.ready]="videoReady"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen="false"
+        (load)="onVideoLoad()"
+      ></iframe>
+    }
+    <!-- Fallback image while video loads -->
+    <div class="hero-fallback" [class.hidden]="videoReady"></div>
+  </div>
+
+  <!-- Overlays -->
+  <div class="hero-overlay"></div>
+  <div class="hero-noise"></div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <p class="hero-label">WEDDING PHOTOGRAPHY & FILMS</p>
+    <div class="divider-line"></div>
+    <h1 class="hero-title font-serif">
+      Every Love Story<br>
+      <em>Beautifully Told</em>
+    </h1>
+    <p class="hero-sub">Crafting timeless visual memories across India</p>
+    <div class="hero-actions">
+      <a routerLink="/contact" class="btn-white">Book Your Date</a>
+      <a routerLink="/films" class="btn-ghost">Watch Our Films</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <span class="scroll-label">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>

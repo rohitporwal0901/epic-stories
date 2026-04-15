@@ -1,0 +1,60 @@
+<div class="loader-wrap" [class.hide]="hiding">
+
+    <!-- Fullscreen photo grid bg -->
+    <div class="loader-grid">
+        @for (img of gridImages; track img) {
+        <div class="grid-cell">
+            <img [src]="img" alt="" class="grid-img" aria-hidden="true" loading="eager" />
+        </div>
+        }
+    </div>
+
+    <!-- Heavy dim overlay -->
+    <div class="grid-dim"></div>
+
+    <!-- Center brand -->
+    <div class="brand-center" [class.visible]="showLogo">
+
+        <!-- Circular logo emblem -->
+        <div class="loader-logo-ring">
+            <img src="/logo_dark.png" alt="Boss Photography" class="loader-logo" />
+        </div>
+
+        <!-- Brand name with per-letter jump animation -->
+        <h1 class="loader-brand" [class.visible]="showText" aria-label="Boss Photography">
+            <span class="lb-white word-wrap">
+                @for (letter of mangalamLetters; track $index) {
+                    <span
+                        class="jump-letter"
+                        [class.animate]="showText"
+                        [style.animation-delay]="letter.delay + 'ms'"
+                    >{{ letter.char }}</span>
+                }
+            </span>
+            <span class="lb-gold word-wrap">
+                @for (letter of memoriesLetters; track $index) {
+                    <span
+                        class="jump-letter"
+                        [class.animate]="showText"
+                        [style.animation-delay]="letter.delay + 'ms'"
+                    >{{ letter.char }}</span>
+                }
+            </span>
+        </h1>
+
+        <!-- Thin gold divider line -->
+        <div class="loader-divider" [class.visible]="showText"></div>
+
+        <!-- Tagline -->
+        <p class="loader-tagline" [class.visible]="showText">
+            Premium Indian Wedding Photography
+        </p>
+
+    </div>
+
+    <!-- Slim progress bar at very bottom -->
+    <div class="loader-progress">
+        <div class="loader-bar" [style.width.%]="progress"></div>
+    </div>
+
+</div>

@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+<!-- Blogs Hero -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1511285560929-86b16001fbc7?q=80&w=1470&auto=format&fit=crop');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content container">
+    <p class="fade-in visible">Capturing Love Across The World</p>
+    <h1 class="font-serif fade-up visible">Our <em>Journal</em></h1>
+  </div>
+</section>
+
+<main class="blogs-container py-24 bg-cream">
+  <div class="container">
+    <div class="section-header text-center mb-16">
+      <p class="section-label">Latest Stories</p>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="blog-grid">
+      @for (blog of blogs$ | async; track blog.id) {
+        <div class="blog-card" [routerLink]="['/blogs', blog.id]">
+          <div class="blog-img">
+            <img [src]="blog.coverImage" [alt]="blog.title">
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-meta">
+              <span class="location">{{ blog.location }}</span>
+              <span class="dot"></span>
+              <span class="date">{{ blog.date || (blog.createdAt?.toDate() | date:'MMMM yyyy') }}</span>
+            </div>
+            <h2 class="font-serif">{{ blog.coupleNames }}</h2>
+            <p class="description">{{ blog.description | slice:0:120 }}...</p>
+            <div class="card-footer">
+              <span class="read-more">View Story</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

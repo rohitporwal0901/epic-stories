@@ -1,0 +1,140 @@
+<app-navbar></app-navbar>
+
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1544333346-6efba7c79e60?q=80&w=1470&auto=format&fit=crop');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content container">
+    <p class="fade-in visible">Let's Tell Your Story</p>
+    <h1 class="font-serif fade-up visible"><em>Connect</em> With Us</h1>
+  </div>
+</section>
+
+<main class="contact-container py-24 bg-cream">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Form Section -->
+      <div class="form-section">
+        <div class="form-intro mb-12">
+          <h2 class="font-serif text-4xl mb-4">Let Us Get To Know Each Other Better :)</h2>
+          <p class="text-mid font-light">Whether you're planning an intimate celebration or a grand destination wedding, we'd love to hear your story.</p>
+        </div>
+
+        @if (isSubmitted) {
+          <div class="success-msg py-12 text-center bg-white border border-beige">
+            <h3 class="font-serif text-3xl text-gold mb-4">Thank You!</h3>
+            <p class="text-mid">Your inquiry has been received. We'll get back to you within 24-48 hours.</p>
+            <button (click)="isSubmitted = false" class="btn-primary mt-8">Send Another Message</button>
+          </div>
+        } @else {
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+            <div class="form-row">
+              <div class="fg">
+                <label>First Name *</label>
+                <input type="text" formControlName="firstName" placeholder="Your first name">
+                @if (contactForm.get('firstName')?.touched && contactForm.get('firstName')?.invalid) {
+                  <span class="error">First name is required</span>
+                }
+              </div>
+              <div class="fg">
+                <label>Last Name *</label>
+                <input type="text" formControlName="lastName" placeholder="Your last name">
+                @if (contactForm.get('lastName')?.touched && contactForm.get('lastName')?.invalid) {
+                  <span class="error">Last name is required</span>
+                }
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Email Address *</label>
+              <input type="email" formControlName="email" placeholder="example@email.com">
+              @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+                <span class="error">Valid email is required</span>
+              }
+            </div>
+
+            <div class="fg">
+              <label>Phone Number *</label>
+              <input type="tel" formControlName="phone" placeholder="+91 00000 00000">
+            </div>
+
+            <div class="form-row">
+              <div class="fg">
+                <label>Wedding Date</label>
+                <input type="date" formControlName="weddingDate">
+              </div>
+              <div class="fg">
+                <label>Estimated Guest Count</label>
+                <input type="text" formControlName="guestCount" placeholder="e.g. 200-300">
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Venue / Location</label>
+              <input type="text" formControlName="venue" placeholder="Where is the magic happening?">
+            </div>
+
+            <div class="fg">
+              <label>What services are you looking for?</label>
+              <div class="check-group">
+                @for (opt of services; track opt.value) {
+                  <label class="check-item">
+                    <input type="radio" formControlName="services" [value]="opt.value">
+                    <span>{{ opt.label }}</span>
+                  </label>
+                }
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Tell us your story & short description of the dream wedding</label>
+              <textarea formControlName="story" rows="5" placeholder="Tell us about the two of you..."></textarea>
+            </div>
+
+            <div class="fg">
+              <label>How did you hear about us?</label>
+              <select formControlName="hearAbout">
+                <option value="">Select an option</option>
+                @for (opt of hearOptions; track opt) {
+                  <option [value]="opt">{{ opt }}</option>
+                }
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary w-full mt-8" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'SENDING...' : 'LET\'S CAPTURE YOUR STORY' }}
+            </button>
+          </form>
+        }
+      </div>
+
+      <!-- Contact Sidebar -->
+      <aside class="contact-info-sidebar">
+        <div class="info-block mb-12">
+          <h4 class="section-label mb-6">Get In Touch With Us</h4>
+          <p class="font-serif text-2xl mb-2">hello&#64;mangalammemories.com</p>
+          <p class="font-serif text-2xl">+91 98765 43210</p>
+        </div>
+
+        <div class="info-block mb-12">
+          <h4 class="section-label mb-6">Our Studio</h4>
+          <p class="text-mid leading-relaxed">
+            38A, Versova Village Road,<br>
+            Andheri West, Mumbai,<br>
+            Maharashtra 400061
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h4 class="section-label mb-6">Social</h4>
+          <div class="social-links-vertical">
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+            <a href="#">Pinterest</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

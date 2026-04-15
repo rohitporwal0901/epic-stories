@@ -1,0 +1,102 @@
+.blogs-container {
+  min-height: 80vh;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 4rem 3rem;
+}
+
+.blog-card {
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    
+    .blog-img img { transform: scale(1.08); }
+    .arrow { transform: translateX(5px); }
+  }
+
+  .blog-img {
+    height: 480px;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+  }
+
+  .blog-card-content {
+    padding: 2.5rem 2rem;
+    
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      
+      span {
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold-dark);
+        font-weight: 600;
+      }
+      
+      .dot {
+        width: 3px; height: 3px;
+        background: var(--gold);
+        border-radius: 50%;
+      }
+      
+      .date { color: var(--text-mid); font-weight: 400; }
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .description {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      
+      .read-more {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--text-dark);
+      }
+      
+      .arrow {
+        width: 16px;
+        transition: transform 0.3s ease;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .blog-card .blog-img { height: 400px; }
+}
